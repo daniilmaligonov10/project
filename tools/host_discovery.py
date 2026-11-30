@@ -96,13 +96,14 @@ def inspect_service(host,ports):
                 except socket.timeout:
                     banner = ""
 
-            if banner.startswith("SSH-"):
-                name = "SSH"
-                info = banner.split("-", 2)[2]
-                if "_" in info:
-                    service, version = info.rsplit("_", 1)
-                else:
-                    service = info
+                if banner.startswith("SSH-"):
+                    name = "SSH"
+                    info = banner.split("-", 2)[2]
+                    if "_" in info:
+                        service, version = info.rsplit("_", 1)
+                    else:
+                        service = info
+
                 if not banner or port in (80,8080):
                     request = (
                         f"HEAD / HTTP/1.1\r\n"
@@ -112,8 +113,9 @@ def inspect_service(host,ports):
                     )
                     s.sendall(request.encode("ascii"))
 
+                    response = s.recv(4096)
                     http_text = response.decode("utf-8", errors="replace")
-                    
+
                     for line in http_text.splitlines():
                         if line.lower().startswith("server:"):
                             value = line.split(":", 1)[1].strip()

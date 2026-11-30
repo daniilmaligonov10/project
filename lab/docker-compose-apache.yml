@@ -1,0 +1,22 @@
+services:
+  host1:
+    image: alpine
+    command: ["sleep", "infinity"]
+    networks:
+      lan:
+        ipv4_address: 192.168.50.10
+        
+  host2:
+    image: alpine
+    command: ["sleep", "infinity"]
+    networks:
+      lan:
+        ipv4_address: 192.168.50.11
+
+networks:
+  lan:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.50.0/24
+          gateway: 192.168.50.1
