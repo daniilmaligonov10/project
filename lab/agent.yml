@@ -1,0 +1,14 @@
+services:
+  agent:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    container_name: ts-agent
+    env_file:
+      - ../.env
+    networks:
+      - agent_api
+
+networks:
+  agent_api:
+    driver: bridge
