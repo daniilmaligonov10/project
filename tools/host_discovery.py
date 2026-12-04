@@ -8,7 +8,7 @@ import uuid
 import os
 import ssl
 
-DEFAULT_PORTS = [21, 22, 23, 80, 443, 554, 8080]
+DEFAULT_PORTS = [21, 22, 23, 80, 443, 554, 8080, 8443, 8983]
 PORT_NAMES = {
     21: "ftp",
     22: "ssh",
@@ -17,6 +17,8 @@ PORT_NAMES = {
     443: "https",
     554: "rtsp",
     8080: "http-proxy",
+    8443: "https-alt",
+    8983: "solr",
 }
 
 

@@ -7,28 +7,34 @@ services:
     env_file:
       - ../.env
     environment:
-      TS_AUTHORIZED_CIDRS: 172.29.50.0/24
+      TS_AUTHORIZED_CIDRS: ${LAB_CIDR:-172.29.50.0/24}
+      LAB_CIDR: ${LAB_CIDR:-172.29.50.0/24}
+      LAB_CVE_ID: ${LAB_CVE_ID:-CVE-2017-12615}
     cap_add:
       - NET_RAW
     depends_on:
       - target
     networks:
+      - api
       - lab
 
   target:
     build:
-      context: ./scenarios
+      context: ./configs/${LAB_CVE_ID:-CVE-2017-12615}
       dockerfile: Dockerfile
-    container_name: ts-cve2017-12615
-    hostname: tomcat
+    image: ts-lab-target:latest
+    container_name: ts-lab-target
+    hostname: lab-target
     networks:
-      lab:
-        ipv4_address: 172.29.50.10
+      - lab
 
 networks:
   lab:
-    name: ts_cve2017_12615
+    name: ts_lab_network
     driver: bridge
+    internal: true
     ipam:
       config:
-        - subnet: 172.29.50.0/24
+        - subnet: ${LAB_CIDR:-172.29.50.0/24}
+  api:
+    driver: bridge
