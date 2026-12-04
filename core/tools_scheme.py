@@ -98,4 +98,35 @@ tools_scheme = [
         },
         "strict": True,
     },
+    {
+        "type": "function",
+        "name": "check_http_put",
+        "description": (
+            "For an authorized lab host inside TS_AUTHORIZED_CIDRS, check an "
+            "HTTP or HTTPS service for writable PUT behavior. The check uses "
+            "a temporary plain-text marker, reads it back, and attempts to "
+            "delete it. It does not prove a specific CVE."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "host": {
+                    "type": "string",
+                    "description": "IP address of the authorized lab host; it must be inside TS_AUTHORIZED_CIDRS.",
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Open TCP port serving HTTP or HTTPS.",
+                },
+                "scheme": {
+                    "type": "string",
+                    "enum": ["http", "https"],
+                    "description": "Protocol used by the service.",
+                },
+            },
+            "required": ["host", "port", "scheme"],
+            "additionalProperties": False,
+        },
+        "strict": True,
+    },
 ]

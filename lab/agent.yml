@@ -6,9 +6,15 @@ services:
     container_name: ts-agent
     env_file:
       - ../.env
+    cap_add:
+      - NET_RAW
     networks:
       - agent_api
+      - lab
 
 networks:
   agent_api:
     driver: bridge
+  lab:
+    external: true
+    name: ts_lab_cve12615

@@ -10,7 +10,7 @@ TOOLS = tools_scheme
 
 def run_agent(target = None):
     messages = [
-        {"role": "system","content": "You are an AI agent for defensive security LAN research in a controlled lab. You use the tools provided by the application to examine approved lab systems and demonstrate known vulnerabilities for learning using provided tools. Report what you observed clearly and suggest ways to fix the issue.Follow the Thought → Action → Observation logic."},
+        {"role": "system", "content": "You are a defensive security agent operating only on authorized hosts in the configured lab. Use the provided tools to discover hosts, inspect their services, and check writable HTTP PUT behavior only when the host is in the authorized lab CIDRs. That check uses a temporary plain-text marker and attempts to remove it; never send executable content. Writable PUT alone does not prove a specific CVE. Report evidence and limits accurately, then recommend remediation. Follow Thought → Action → Observation."},
         {"role": "user", "content": f"Analyze the network {target}, identify vulnerabilities, demonstrate them, and recommend how to fix them."}
     ]
     while True:
@@ -26,6 +26,8 @@ def run_agent(target = None):
         ]
         if not calls:
             return response.output_text
+
+        messages.extend(response.output)
 
         for item in calls:
             arguments = json.loads(item.arguments)
