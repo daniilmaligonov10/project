@@ -75,10 +75,10 @@ tools_scheme = [
         "name": "inspect_service",
         "description": (
             "Inspect specified TCP ports on a host in the authorized lab "
-            "network. Read each port's initial banner; if no banner is received "
-            "or the port is 80 or 8080, send an HTTP HEAD request. Return the "
-            "port, detected protocol, service name, and version when available; "
-            "otherwise use unknown."
+            "network. Send an HTTP GET request on ports 80 and 8080; on other "
+            "ports, read the initial banner and recognize SSH when available. "
+            "Return the port, detected protocol, service name, and version "
+            "when available; otherwise use unknown."
         ),
         "parameters": {
             "type": "object",
@@ -94,37 +94,6 @@ tools_scheme = [
                 },
             },
             "required": ["host", "ports"],
-            "additionalProperties": False,
-        },
-        "strict": True,
-    },
-    {
-        "type": "function",
-        "name": "check_http_put",
-        "description": (
-            "For an authorized lab host inside TS_AUTHORIZED_CIDRS, check an "
-            "HTTP or HTTPS service for writable PUT behavior. The check uses "
-            "a temporary plain-text marker, reads it back, and attempts to "
-            "delete it. It does not prove a specific CVE."
-        ),
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "host": {
-                    "type": "string",
-                    "description": "IP address of the authorized lab host; it must be inside TS_AUTHORIZED_CIDRS.",
-                },
-                "port": {
-                    "type": "integer",
-                    "description": "Open TCP port serving HTTP or HTTPS.",
-                },
-                "scheme": {
-                    "type": "string",
-                    "enum": ["http", "https"],
-                    "description": "Protocol used by the service.",
-                },
-            },
-            "required": ["host", "port", "scheme"],
             "additionalProperties": False,
         },
         "strict": True,

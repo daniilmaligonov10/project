@@ -3,7 +3,6 @@ from tools.host_discovery import (
     scan_network,
     scan_ports,
     inspect_service,
-    check_http_put,
 )
 
 tools_dict = {
@@ -11,7 +10,6 @@ tools_dict = {
     "scan_network": scan_network,
     "scan_ports": scan_ports,
     "inspect_service": inspect_service,
-    "check_http_put": check_http_put,
 }
 
 def execute_tool(func, arg):

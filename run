@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+    printf 'Usage: ./run [CVE-ID]\n'
+    printf 'Run without a CVE-ID to choose from the menu.\n'
+    exit 0
+fi
+
+exec bash "$PROJECT_DIR/lab/run_lab.sh" "$@"
